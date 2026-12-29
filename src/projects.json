@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "drainwise",
+    "title": "DrainWise",
+    "cat": "Rust",
+    "tag": "Kubernetes",
+    "desc": "Map workloads to available nodes and see how CPU, memory and zone constraints affect a drain.",
+    "question": "Can these pods move without adding another node?",
+    "why": "The Rust solver tries the most constrained pods first. It backtracks if a placement leaves another pod stranded. I bound the search so a large scenario can return an unknown result instead of an incorrect rejection.",
+    "trial": "Select Zone conflict. The cache needs a node in the east zone, so adding CPU in the west cannot fix the placement.",
+    "stack": "Rust \u00b7 WebAssembly \u00b7 Backtracking"
+  },
+  {
+    "slug": "burnscope",
+    "title": "BurnScope",
+    "cat": "Rust",
+    "tag": "SRE",
+    "desc": "Replay six hours of service traffic and compare error budget burn across four alert windows.",
+    "question": "When should an error spike trigger an alert?",
+    "why": "Four rolling windows compare the fraction of failed requests to a 99.9% availability objective. Both windows in a pair must exceed their threshold. A missing minute resets the history.",
+    "trial": "Compare Fast burn and Data gap. Notice how incomplete windows stop reporting a rate after a missing sample.",
+    "stack": "Rust \u00b7 WebAssembly \u00b7 SLOs"
+  },
+  {
+    "slug": "kube-rollout",
+    "title": "KubeRollout",
+    "cat": "Kubernetes",
+    "tag": "GitOps",
+    "desc": "Step through a rolling update and watch what happens when new pods fail readiness checks.",
+    "question": "What happens when a release fails its readiness checks?",
+    "why": "The simulator separates pending pods from ready replicas. Each replay step shows how the controller can add or retire pods under the configured availability limits.",
+    "trial": "Set max unavailable to zero and fail the readiness probes. Step through the update to see which pods keep serving.",
+    "stack": "Kubernetes \u00b7 JavaScript \u00b7 Deployment JSON"
+  },
+  {
+    "slug": "kube-scale",
+    "title": "KubeScale",
+    "cat": "Kubernetes",
+    "tag": "Autoscaling",
+    "desc": "Send a traffic burst, inspect scaling decisions minute by minute and export an HPA manifest.",
+    "question": "Can an autoscaler keep up with a sudden burst?",
+    "why": "The model compares observed CPU to a target and applies replica limits and a tolerance band. It deliberately leaves out startup and stabilization delays so the arithmetic is visible.",
+    "trial": "Run Stress test, select a capped minute, then raise the maximum replica count.",
+    "stack": "Kubernetes \u00b7 HPA \u00b7 JavaScript"
+  },
+  {
+    "slug": "pulse-triage",
+    "title": "Pulse Triage",
+    "cat": "AIOps",
+    "tag": "Observability",
+    "desc": "Trace latency across three services and find the first sustained breach.",
+    "question": "Where did the latency spike begin?",
+    "why": "The detector learns a baseline from sixty minutes of latency, using the median and median absolute deviation. It requires three consecutive breaches before marking a service.",
+    "trial": "Compare Database slowdown with Isolated spikes. Move the cursor to minute 66 to see why a brief spike stays quiet.",
+    "stack": "AIOps \u00b7 Robust statistics \u00b7 JavaScript"
+  },
+  {
+    "slug": "forecast-gate",
+    "title": "Forecast Gate",
+    "cat": "MLOps",
+    "tag": "Model evaluation",
+    "desc": "Move peak demand and decide whether a traffic forecast beats the previous-day baseline.",
+    "question": "Is a trained forecast worth shipping?",
+    "why": "A candidate model learns a daily cycle and trend. A holdout test compares its mean absolute error with a forecast that repeats the previous day. Promotion depends on the required improvement.",
+    "trial": "Shift the daily peak by two hours. Compare the candidate and baseline errors before changing the release threshold.",
+    "stack": "MLOps \u00b7 Regression \u00b7 JavaScript"
+  }
+]
