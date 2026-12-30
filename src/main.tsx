@@ -1,3 +1,4 @@
+import Practice from "./Practice";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { gsap } from "gsap";
@@ -365,35 +366,6 @@ function Work() {
     </section>
   );
 }
-function Practice() {
-  return (
-    <section className="frame block" id="practice">
-      <div className="kicker">04 / PROBLEM SOLVING</div>
-      <div className="row">
-        <h2 className="reveal">
-          LeetCode<em>.</em>
-        </h2>
-        <a href={lc}>@saketrock018 ↗</a>
-      </div>
-      <div className="stats">
-        {[
-          [1412, "Solved"],
-          [329, "Easy"],
-          [795, "Medium"],
-          [288, "Hard"],
-        ].map(([v, k]) => (
-          <div key={k}>
-            <strong data-goal={v}>{v}</strong>
-            <small>{k}</small>
-          </div>
-        ))}
-      </div>
-      <p>
-        Profile snapshot · <a href={lc}>View current totals ↗</a>
-      </p>
-    </section>
-  );
-}
 function App() {
   const [still, setStill] = useState(
     matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -416,28 +388,8 @@ function App() {
             ease: "power3.out",
           }),
         );
-      gsap.utils.toArray<HTMLElement>("[data-goal]").forEach((el) => {
-        const data = { n: 0 },
-          goal = Number(el.dataset.goal);
-        gsap.to(data, {
-          n: goal,
-          duration: 1.35,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 95%", once: true },
-          onUpdate: () =>
-            (el.textContent = Math.round(data.n).toLocaleString("en-US")),
-        });
-      });
     });
-    return () => {
-      ctx.revert();
-      document
-        .querySelectorAll<HTMLElement>("[data-goal]")
-        .forEach(
-          (e) =>
-            (e.textContent = Number(e.dataset.goal).toLocaleString("en-US")),
-        );
-    };
+    return () => ctx.revert();
   }, [still]);
   useEffect(() => {
     const cursor = document.getElementById("cursor")!;
@@ -482,7 +434,7 @@ function App() {
         <Hero />
         <Systems />
         <Work />
-        <Practice />
+        <Practice still={still} />
       </main>
       <footer>
         <div className="frame block">

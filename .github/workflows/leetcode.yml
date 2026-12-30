@@ -1,0 +1,27 @@
+name: LeetCode backup
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
+permissions:
+  contents: write
+concurrency: leetcode-backup
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read public solved counts
+        run: python3 scripts/leetcode.py
+      - name: Update only the stats branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          endpoint="repos/$GITHUB_REPOSITORY/contents/leetcode.json"
+          sha=$(gh api "$endpoint?ref=leetcode-data" --jq .sha)
+          gh api "$endpoint" -X PUT -f branch=leetcode-data -f sha="$sha" \
+            -f message="Refresh LeetCode backup" -f content="$(base64 -w0 leetcode.json)" --silent
